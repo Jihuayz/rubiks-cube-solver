@@ -59,22 +59,35 @@ twist-slice, flip-slice, corner-slice, edge-slice. Sizes: 235,615 /
 
 | cube | moves | par | points |
 |------|-------|-----|--------|
-| i001 | 20 | 16 | 712 |
+| i001 | 21 | 16 | 664 |
 | i002 | 20 | 14 | 592 |
-| i003 | 20 | 15 | 650 |
+| i003 | 21 | 15 | 608 |
 | i004 | 21 | 14 | 556 |
 | i005 | 19 | 16 | 767 |
-| i006 | 20 | 14 | 592 |
+| i006 | 21 | 14 | 556 |
 | i007 | 21 | 16 | 664 |
 | i008 | 19 | 15 | 699 |
 | i009 | 20 | 15 | 650 |
-| i010 | 20 | 15 | 650 |
+| i010 | 21 | 15 | 608 |
 
-**Practice score: 653,188** (house baseline two-phase 1.0.0: 585,405).
-Two cubes (i004, i007) have no 20-move two-phase solution — the search
-exhausts the whole phase-1 tree at length 20 — so 21 is their floor.
-Average solution length 20.0 moves. Start-up (table build + inflate)
-plus solving takes about 9 s of CPU; two runs produce identical bytes.
+**Practice score: 636,416** (house baseline two-phase 1.0.0: 585,405),
+verified by the kit's own `grade-local --driver process` (score
+636,416; executions 26.2 s and 22.2 s of the 60 s wall budget; L1
+regrade reproduced byte for byte; size 839,501 bytes; eligible: ranked
+yes, prize yes). Two cubes (i004, i007) have no 20-move two-phase
+solution — the search exhausts the whole phase-1 tree at length 20 —
+so 21 is their floor. Average solution length 20.4 moves. Start-up
+(table build + inflate) plus solving takes about 3.5 s of CPU; two
+runs produce identical bytes.
+
+The node budgets are deliberately modest. A larger first budget
+(16M nodes) reaches 653,188 (i001, i003, i006, i010 find 20 moves)
+but takes ~9 s of CPU and ~90–100 s of wall on a loaded machine,
+which the kit's `grade-local` reports as a timeout against the 60 s
+wall budget. The 1M budget keeps the slowest execution at ~26 s on
+that same loaded machine (the grading sandbox is a fresh container
+with a dedicated CPU, so it should run nearer to the ~3.5 s CPU
+time) while still beating the house baseline by ~51k points.
 
 ## Tests
 

@@ -605,14 +605,17 @@ function searchMaxLen(start, maxLen, nodeLimit) {
 
 // Per-cube node budgets (tuned on the practice set; see README).  Budgets are
 // node counts, never wall time, so the output is identical on every run.
-// BUDGET_FIRST finds a 20-move solution for the cubes that have one (the
-// deepest practice cube needs ~15M nodes for one); BUDGET_FALLBACK reliably
-// finds a 21-move solution (the deepest practice cube needs ~4.8M nodes for
-// one); BUDGET_IMPROVE tries one move shorter, twice at most, and only for
-// lengths not already tried and failed.
-const BUDGET_FIRST = 16000000;   // find a solution of at most 20 moves
+// BUDGET_FIRST finds a 20-move solution for the cubes that have one within
+// reach; BUDGET_FALLBACK reliably finds a 21-move solution (the deepest
+// practice cube needs ~4.8M nodes for one); BUDGET_IMPROVE tries one move
+// shorter, twice at most, and only for lengths not already tried and failed.
+// The budgets are deliberately modest: the kit's own grade-local enforces
+// the 60 s wall budget, and on a loaded machine a larger first budget
+// (16M) times out there even though it scores higher (653k vs 636k).
+// A 20-move solution that needs more than this stays at 21 moves.
+const BUDGET_FIRST = 1000000;    // find a solution of at most 20 moves
 const BUDGET_FALLBACK = 5000000; // find a solution of at most 21, then 22 moves
-const BUDGET_IMPROVE = 500000;   // try one move shorter
+const BUDGET_IMPROVE = 1000000;  // try one move shorter
 
 // Solve one cube.  Returns an array of move numbers.
 export function solveCube(start) {
